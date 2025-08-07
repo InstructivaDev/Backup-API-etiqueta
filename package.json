@@ -1,0 +1,21 @@
+{
+  "name": "project-root",
+  "version": "1.0.0",
+  "description": "Projeto para gerar etiquetas com base em dados de remetentes e destinatários.",
+  "type": "module",
+  "main": "index.js",
+ "scripts": {
+  "start": "node --experimental-json-modules src/services/api/server.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "bwip-js": "^4.5.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pdfkit": "^0.16.0"
+  }
+}

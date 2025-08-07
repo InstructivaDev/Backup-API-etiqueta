@@ -1,0 +1,209 @@
+<script>
+  if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.href = 'login.html';
+  }
+</script>
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Etiquetas</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-content">
+      <img src="./img/logo.png" alt="Logo Instructiva" class="logo">
+      <h1>Gerador de Etiquetas</h1>
+    </div>
+  </header>
+
+  <!-- Formulário principal -->
+  <main>
+    <!-- O formulário envia via POST para /generate-labels -->
+    <form id="formEtiqueta" method="POST" action="/generate-labels">
+      <!-- Campo oculto para a quantidade de etiquetas -->
+      <input type="hidden" id="quantidade" name="quantidade" value="1">
+      
+      <section>
+        <!-- Grupo do Remetente -->
+        <div class="field-group">
+          <h2>Remetente</h2>
+          <label for="selecionarRemetente">Selecionar Endereço:</label>
+          <select id="selecionarRemetente" name="selecionarRemetente">
+            <!-- Opções poderão ser carregadas via JavaScript ou definidas manualmente -->
+          </select>
+
+          <label for="remetenteNome">Nome do Remetente:</label>
+          <input type="text" id="remetenteNome" name="remetente_1[nome]" placeholder="Nome do remetente">
+
+          <label for="remetenteEndereco">Rua:</label>
+          <input type="text" id="remetenteEndereco" name="remetente_1[endereco]" placeholder="Endereço">
+
+          <label for="remetenteNumero">Número:</label>
+          <input type="text" id="remetenteNumero" name="remetente_1[numero]" placeholder="Número">
+
+          <label for="remetenteComplemento">Complemento:</label>
+          <input type="text" id="remetenteComplemento" name="remetente_1[complemento]" placeholder="Complemento">
+
+          <label for="remetenteBairro">Bairro:</label>
+          <input type="text" id="remetenteBairro" name="remetente_1[bairro]" placeholder="Bairro">
+
+          <label for="remetenteCidade">Cidade:</label>
+          <input type="text" id="remetenteCidade" name="remetente_1[cidade]" placeholder="Cidade">
+
+          <label for="remetenteEstado">Estado:</label>
+          <input type="text" id="remetenteEstado" name="remetente_1[estado]" placeholder="Estado">
+
+          <label for="remetenteCep">CEP:</label>
+          <input type="text" id="remetenteCep" name="remetente_1[cep]" placeholder="CEP">
+        </div>
+
+        <!-- Grupo do Destinatário -->
+        <div class="field-group">
+          <h2>Destinatário</h2>
+          <label for="codigoPedido">Código do Pedido:</label>
+          <input type="text" id="codigoPedido" name="codigoPedido" placeholder="Digite o código do pedido">
+
+          <label for="destinatarioNome">Nome do Destinatário:</label>
+          <input type="text" id="destinatarioNome" name="destinatario_1[nome]" placeholder="Nome do destinatário">
+
+          <!-- Novo campo: Bairro -->
+          <label for="destinatarioBairro">Bairro:</label>
+          <input type="text" id="destinatarioBairro" name="destinatario_1[bairro]" placeholder="Bairro">
+
+          <label for="destinatarioEndereco">Rua:</label>
+          <input type="text" id="destinatarioEndereco" name="destinatario_1[endereco]" placeholder="Endereço">
+
+          <label for="destinatarioNumero">Número:</label>
+          <input type="text" id="destinatarioNumero" name="destinatario_1[numero]" placeholder="Número">
+
+          <label for="destinatarioComplemento">Complemento:</label>
+          <input type="text" id="destinatarioComplemento" name="destinatario_1[complemento]" placeholder="Complemento">
+
+          <label for="destinatarioCidade">Cidade:</label>
+          <input type="text" id="destinatarioCidade" name="destinatario_1[cidade]" placeholder="Cidade">
+
+          <label for="destinatarioEstado">Estado:</label>
+          <input type="text" id="destinatarioEstado" name="destinatario_1[estado]" placeholder="Estado">
+
+          <label for="destinatarioCep">CEP:</label>
+          <input type="text" id="destinatarioCep" name="destinatario_1[cep]" placeholder="CEP">
+        </div>
+      </section>
+
+      <button class="btn" type="submit" id="btnGerarEtiqueta">Gerar Etiqueta</button>
+      <!-- Botão para continuar, se necessário -->
+      <button type="button" id="btnContinuarGerarEtiqueta" style="display: none;">
+          <span>Continuar gerando Etiqueta</span>
+      </button>
+    </form>
+  </main>
+
+  <!-- Modal para selecionar o número de etiquetas (mantido se necessário) -->
+  <div id="modalSelecionarEtiquetas" style="display: none;">
+    <div class="modal-content">
+      <h2>Selecione o número de etiquetas</h2>
+      <label for="numeroEtiquetas">Número de Etiquetas:</label>
+      <select id="numeroEtiquetas" name="numeroEtiquetas">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <div class="button-group">
+        <button id="confirmarEtiquetas" class="btn btn-confirm">Confirmar</button>
+        <button id="fecharModal" class="btn btn-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Aviso (mantido conforme sua estrutura original) -->
+  <div id="modalAviso" class="modal-aviso" style="display: none;">
+    <div class="modal-aviso-content">
+      <p id="mensagemAviso">Mensagem de aviso aqui...</p>
+      <button id="fecharAviso" class="btn btn-close">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 - Todos os direitos reservados para Instructiva. Criado por Luiz Felipe, Allan.</p>
+  </footer>
+
+  <!-- Scripts (mantenha os scripts conforme necessário) -->
+  <script src="./js/ControleDados/buscarDados.js" type="module" defer></script>
+  <script src="./js/ControleDados/importar.js" type="module" defer></script>
+  <script src="./js/ControleDados/verificarCampos.js" type="module" defer></script>
+  <script src="./js/ControleDados/modalAviso.js" type="module" defer></script>
+  <script src="./js/ControleDados/controle.js" type="module" defer></script>
+  <script src="./js/BTN/btnGerarEtiqueta.js" type="module" defer></script>
+  <script src="./js/BTN/Moldal/btnCancelar.js" type="module" defer></script>
+  <script src="./js/BTN/Moldal/btnConfirmar.js" type="module" defer></script>
+  <script src="./js/BTN/btnContinuarGerando.js" type="module" defer></script>
+  
+  <!-- Script para interceptar o submit e baixar o PDF -->
+  <script type="module">
+    document.getElementById('formEtiqueta').addEventListener('submit', function(e) {
+      e.preventDefault(); // Impede o envio padrão do formulário
+      const formData = new FormData(this);
+
+      console.log("Enviando formulário via fetch...");
+
+      fetch('/generate-labels', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Erro ao gerar o PDF");
+        }
+        console.log("Resposta recebida, convertendo para blob...");
+        return response.blob();
+      })
+      .then(blob => {
+        console.log("Blob recebido:", blob);
+        console.log("Tipo do blob:", blob.type, "Tamanho:", blob.size);
+
+        if(blob.size === 0) {
+          throw new Error("Blob vazio – não há dados no PDF.");
+        }
+        
+        // Cria uma URL temporária para o blob
+        const url = window.URL.createObjectURL(blob);
+        console.log("URL do blob criada:", url);
+
+        // Tentar disparar o download via elemento <a>
+        const a = document.createElement('a');
+        a.href = url;
+        const codigoPedido = document.getElementById('codigoPedido')?.value || 'etiqueta';
+        a.download = `etiqueta_${codigoPedido}.pdf`;
+        document.body.appendChild(a);
+        
+        // Delay pequeno para que a ação seja considerada um gesto do usuário
+        setTimeout(() => {
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+          console.log("Download iniciado.");
+        }, 100);
+      })
+      .catch(error => {
+        console.error('Erro ao baixar o PDF:', error);
+        alert('Ocorreu um erro ao gerar o PDF. Verifique os dados e tente novamente.');
+      });
+    });
+  </script>
+
+  <div id="loadingOverlay" style="display: none;">
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Recarregando...</p>
+    </div>
+  </div>
+</body>
+</html>

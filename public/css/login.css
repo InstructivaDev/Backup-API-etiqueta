@@ -1,0 +1,137 @@
+/* Estilo do Login */
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background-color: #000000;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h2 {
+    color: #f2941d;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.login-container input {
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 20px; 
+    border: 1px solid #444444; 
+    border-radius: 8px; 
+    background-color: #1a1a1a; 
+    color: #ffffff; 
+    font-size: 1rem; 
+    box-sizing: border-box; 
+    transition: all 0.3s ease; 
+}
+
+.login-container input:focus {
+    outline: none; 
+    border-color: #f2941d; 
+    box-shadow: 0 0 5px #f2941d; 
+}
+
+
+.login-container button {
+    background-color: #f2941d;
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.login-container button:hover {
+    background-color: #d87c14;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.login-container input::placeholder {
+    color: #777777;
+    font-style: italic;
+}
+
+/* Adiciona espaçamento para evitar que o conteúdo fique muito apertado */
+.login-container form {
+    margin: 0;
+}
+/* Responsividade para tablets e smartphones */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .form-container h2 {
+        font-size: 1.8rem; /* Reduz o tamanho do título */
+        margin-bottom: 20px;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container button {
+        font-size: 1rem; /* Ajusta o tamanho do texto nos campos */
+        padding: 10px; /* Reduz o espaçamento interno */
+    }
+
+    .form-container button {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    .form-container a {
+        font-size: 0.9rem; /* Reduz o tamanho do link */
+    }
+}
+
+/* Responsividade para telas menores que 480px (smartphones pequenos) */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 15px;
+    }
+
+    .form-container h2 {
+        font-size: 1.5rem; /* Título ainda menor */
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container button {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .form-container button {
+        padding: 10px;
+    }
+
+    .form-container a {
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "enderecos": [
+    {
+      "id": 1,
+      "nome": "Edna Muniz de Castro",
+      "rua": "Avenida Padre Anchieta",
+      "numero": "277",
+      "complemento": "Escola Instructiva",
+      "bairro": "Centro",
+      "cidade": "Jesuítas",
+      "estado": "PR",
+      "cep": "85835-130"
+    }
+  ]
+}
