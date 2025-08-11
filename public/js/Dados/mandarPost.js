@@ -19,7 +19,7 @@ export async function mandarPost() {
 if (quantidade === 1) {
     const [linha] = matrizEtiquetas; // Captura a única linha
 
-    jsonParaApi.remetente_1 = {
+    jsonParaApi.remetente_1 = { 
         nome: linha[2],
         endereco: linha[3],
         numero: linha[4],
@@ -76,7 +76,7 @@ if (quantidade === 1) {
     try {
         // 7️⃣ Envia para a API
         console.log("[mandarPost] Enviando requisição para API...");
-        const response = await fetch("https://api-etiqueta-production-d8ba.up.railway.app/data/endereco.json/generate-labels", {
+        const response = await fetch("https://api-etiqueta-production-d8ba.up.railway.app/generate-labels", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
